@@ -2,16 +2,12 @@ using Airbox;
 
 var client = new AirboxClient(Environment.GetEnvironmentVariable("AIRBOX_API_KEY"));
 
-var data = await client.Messages.SendAsync(
-    new SendMessageRequest
+var data = await client.Messages.SendTextAsync(
+    new SendTextParams
     {
         To = "+77011234567",
+        Body = "Hello! Your order #1042 is ready, and you can pick it up today until 8 pm.",
         Channel = "whatsapp",
-        Type = "text",
-        Text = new Text
-        {
-            Body = "Hello! Your order #1042 is ready, and you can pick it up today until 8 pm.",
-        },
     },
     new RequestOptions { IdempotencyKey = "order-1042" });
 
